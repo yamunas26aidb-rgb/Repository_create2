@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kaapi Corner — fresh filter coffee, warm conversations. Explore our café menu and opening hours.">
+  <title>Kaapi Corner | Fresh Filter Coffee</title>
+  <style>
+    /* EDIT ZONE 1: COLOURS AND FONTS */
+    :root {
+      --main-color: #4E342E;
+      --background-color: #FFF8E7;
+      --accent-color: #C2410C;
+      --text-color: #3E2723;
+      --heading-font: Georgia, serif;
+      --body-font: Verdana, sans-serif;
+      --corner: 12px;
+
+      /* EDIT ZONE 2: ANIMATION */
+      --fade-time: 0.8s;
+      --fade-distance: 40px;
+      --hover-time: 0.3s;
+      --hover-lift: -8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background: var(--background-color);
+      color: var(--text-color);
+      font-family: var(--body-font);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--main-color);
+      color: white;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-wrap {
+      width: min(1100px, 92%);
+      min-height: 70px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--heading-font);
+      font-size: 1.55rem;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      transition: color var(--hover-time) ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFD7A8;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: grid;
+      place-items: center;
+      padding: 90px 20px;
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(39, 22, 17, 0.72), rgba(39, 22, 17, 0.76)),
+        radial-gradient(circle at 20% 25%, #9A6845, var(--main-color) 65%);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      margin-bottom: 14px;
+      color: #FFD7A8;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--heading-font);
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 30px;
+      font-size: 1.08rem;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: var(--corner);
+      padding: 13px 22px;
+      background: var(--accent-color);
+      color: white;
+      font: bold 0.95rem var(--body-font);
+      cursor: pointer;
+      transition: transform var(--hover-time) ease, background var(--hover-time) ease;
+    }
+
+    .btn:hover {
+      background: var(--main-color);
+      transform: translateY(-3px);
+    }
+
+    .section {
+      width: min(1100px, 90%);
+      margin: auto;
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+      color: var(--main-color);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      text-align: center;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .about-copy {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.04rem;
+    }
+
+    .special-section {
+      width: 100%;
+      padding: 72px 5%;
+      background: #F1E2C8;
+    }
+
+    .special-card {
+      width: min(900px, 100%);
+      margin: 28px auto 0;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      border-radius: var(--corner);
+      background: var(--background-color);
+      box-shadow: 0 12px 30px rgba(62, 39, 35, 0.08);
+    }
+
+    .special-icon {
+      font-size: 3.6rem;
+      flex-shrink: 0;
+    }
+
+    .special-card h3 {
+      margin-bottom: 8px;
+      color: var(--main-color);
+      font-size: 1.55rem;
+    }
+
+    .special-price {
+      color: var(--accent-color);
+      font-family: var(--heading-font);
+      font-size: 1.8rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .filter-btn {
+      min-width: 100px;
+      border: 2px solid var(--accent-color);
+      border-radius: 999px;
+      padding: 10px 19px;
+      background: transparent;
+      color: var(--accent-color);
+      font: bold 0.9rem var(--body-font);
+      cursor: pointer;
+      transition: background var(--hover-time) ease, color var(--hover-time) ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .menu-card {
+      padding: 25px;
+      border: 1px solid #E8D9C2;
+      border-radius: var(--corner);
+      background: white;
+      box-shadow: 0 7px 20px rgba(62, 39, 35, 0.05);
+      transition: transform var(--hover-time) ease, box-shadow var(--hover-time) ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(var(--hover-lift));
+      box-shadow: 0 14px 25px rgba(62, 39, 35, 0.12);
+    }
+
+    .menu-card[hidden] {
+      display: none;
+    }
+
+    .food-emoji {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 2.4rem;
+    }
+
+    .menu-card h3 {
+      margin-bottom: 7px;
+      color: var(--main-color);
+      font-size: 1.25rem;
+    }
+
+    .menu-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .price {
+      color: var(--accent-color);
+      font-size: 1.15rem;
+      font-weight: bold;
+    }
+
+    .food-type {
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: #F1E2C8;
+      color: var(--text-color);
+      font-size: 0.72rem;
+      font-weight: bold;
+    }
+
+    .hours-section {
+      width: 100%;
+      background: var(--main-color);
+      color: white;
+    }
+
+    .hours-section .section-heading {
+      color: white;
+    }
+
+    .hours-box {
+      width: min(560px, 100%);
+      margin: 26px auto 0;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--corner);
+      text-align: center;
+    }
+
+    .hours-box p {
+      font-size: 1.12rem;
+    }
+
+    .hours-box strong {
+      color: #FFD7A8;
+    }
+
+    .contact-content {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      min-width: 220px;
+      padding: 22px;
+      border-radius: var(--corner);
+      background: white;
+      text-align: center;
+    }
+
+    .contact-item span {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 1.7rem;
+    }
+
+    .site-footer {
+      padding: 24px 5%;
+      background: #2D1D19;
+      color: white;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(var(--fade-distance));
+      transition: opacity var(--fade-time) ease, transform var(--fade-time) ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .nav-wrap {
+        padding: 14px 0;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 17px;
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        min-height: 480px;
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .special-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+      }
+
+      .special-card {
+        gap: 12px;
+      }
+
+      .special-price {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER SECTION -->
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">☕ Kaapi Corner</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#special">Today's Special</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content reveal">
+        <p class="eyebrow">A little cup of comfort</p>
+        <h1>Fresh filter coffee,<br> warm conversations</h1>
+        <p>Take a break, catch up with friends, and enjoy a comforting cup and a tasty bite at Kaapi Corner.</p>
+        <a class="btn" href="#menu">See Our Menu</a>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section reveal" id="about">
+      <h2 class="section-heading">Welcome to Kaapi Corner</h2>
+      <p class="about-copy">A relaxed café for students, families and office workers. Whether you're starting your morning or taking a little afternoon break, there's always room for good food and a warm cup of coffee.</p>
+    </section>
+
+    <!-- TODAY'S SPECIAL SECTION -->
+    <section class="special-section reveal" id="special">
+      <h2 class="section-heading">Today's Special</h2>
+      <p class="section-intro">A comforting café combo made for your break.</p>
+      <div class="special-card">
+        <div class="special-icon" aria-hidden="true">☕ 🥪</div>
+        <div>
+          <h3>Filter Coffee with Veg Sandwich</h3>
+          <p>Enjoy this tasty combo at Kaapi Corner.</p>
+        </div>
+        <p class="special-price">Rs. 100</p>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="section reveal" id="menu">
+      <h2 class="section-heading">Our Menu</h2>
+      <p class="section-intro">Find your café favourite, from a hot cup to a delicious snack.</p>
+
+      <div class="filter-buttons" role="group" aria-label="Filter menu by food type">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="veg" aria-pressed="false">Veg</button>
+        <button class="filter-btn" type="button" data-filter="non-veg" aria-pressed="false">Non-veg</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="menu-card" data-type="veg">
+          <span class="food-emoji" aria-hidden="true">☕</span>
+          <h3>Filter Coffee</h3>
+          <p>A classic café favourite.</p>
+          <div class="menu-card-bottom"><span class="price">Rs. 30</span><span class="food-type">Veg</span></div>
+        </article>
+
+        <article class="menu-card" data-type="veg">
+          <span class="food-emoji" aria-hidden="true">🍵</span>
+          <h3>Masala Tea</h3>
+          <p>A warm and flavourful cup.</p>
+          <div class="menu-card-bottom"><span class="price">Rs. 25</span><span class="food-type">Veg</span></div>
+        </article>
+
+        <article class="menu-card" data-type="veg">
+          <span class="food-emoji" aria-hidden="true">🥪</span>
+          <h3>Veg Sandwich</h3>
+          <p>A tasty bite for your break.</p>
+          <div class="menu-card-bottom"><span class="price">Rs. 80</span><span class="food-type">Veg</span></div>
+        </article>
+
+        <article class="menu-card" data-type="non-veg">
+          <span class="food-emoji" aria-hidden="true">🌯</span>
+          <h3>Chicken Roll</h3>
+          <p>A filling savoury snack.</p>
+          <div class="menu-card-bottom"><span class="price">Rs. 120</span><span class="food-type">Non-veg</span></div>
+        </article>
+
+        <article class="menu-card" data-type="non-veg">
+          <span class="food-emoji" aria-hidden="true">🥟</span>
+          <h3>Egg Puff</h3>
+          <p>A crisp café-time snack.</p>
+          <div class="menu-card-bottom"><span class="price">Rs. 35</span><span class="food-type">Non-veg</span></div>
+        </article>
+
+        <article class="menu-card" data-type="veg">
+          <span class="food-emoji" aria-hidden="true">🍫</span>
+          <h3>Chocolate Brownie</h3>
+          <p>A sweet finish to your visit.</p>
+          <div class="menu-card-bottom"><span class="price">Rs. 90</span><span class="food-type">Veg</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OPENING HOURS SECTION -->
+    <section class="hours-section reveal" id="hours">
+      <div class="section">
+        <h2 class="section-heading">Opening Hours</h2>
+        <div class="hours-box">
+          <p>We're open every day.</p>
+          <p><strong>7:00 AM – 10:00 PM</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section reveal" id="contact">
+      <h2 class="section-heading">Come Say Hello</h2>
+      <p class="section-intro">Planning a visit? We look forward to welcoming you.</p>
+      <div class="contact-content">
+        <div class="contact-item">
+          <span aria-hidden="true">📍</span>
+          <strong>Find Us</strong>
+          <p>Add details here</p>
+        </div>
+        <div class="contact-item">
+          <span aria-hidden="true">📞</span>
+          <strong>Call Us</strong>
+          <p>Add details here</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer class="site-footer">
+    <p>☕ Kaapi Corner · Fresh filter coffee, warm conversations.</p>
+    <p>© <span id="year"></span> Kaapi Corner. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // EDIT ZONE 3: SETTINGS
+    const FADE_START = 0.2;
+    const FIRST_FILTER = "all";
+
+    // Filter menu cards by food type.
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const menuCards = document.querySelectorAll(".menu-card");
+
+    function setMenuFilter(filter) {
+      menuCards.forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.type !== filter;
+      });
+
+      filterButtons.forEach((button) => {
+        const isActive = button.dataset.filter === filter;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setMenuFilter(button.dataset.filter);
+      });
+    });
+
+    setMenuFilter(FIRST_FILTER);
+
+    // Reveal sections as they enter the viewport.
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: FADE_START });
+
+      revealElements.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("visible"));
+    }
+
+    // Set the current year in the footer.
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
